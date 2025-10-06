@@ -1,0 +1,5 @@
+numpy==1.26.3
+pandas==2.2.3
+torch==2.5.1
+pytorch-lightning==2.4.0
+torchmetrics==1.5.1

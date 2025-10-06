@@ -1,0 +1,35 @@
+
+## Objetivos de aprendizaje / Temas cubiertos
+
+::: incremental
+
+::: columns
+::: {.column width="50%"}
+
+**Parte I: Arquitectura del Transformer (slides)**
+
+1. Fundamentos del *sequence modelling*
+2. *Token embeddings*
+3. *Attention is all you need*
+4. Arquitectura del *Encoder* <!-- (Multi-headed attention) -->
+5. Arquitectura del *Decoder* <!-- (Masked attention) -->
+6. Modelo *Transformer*
+7. Procedimiento de *training*
+
+:::
+
+::: {.column width="50%"}
+
+**Parte II: Implementación del Transformer (código)**
+
+1. De datos tabulares a *tokens*
+2. De *tokens* a datos de *training*
+3. `pytorch_lightning.LightningDataModule`
+4. `pytorch_lightning.LightningModule`
+5. `pytorch_lightning.Trainer`
+6. `pytorch_lightning.Callbacks`
+
+:::
+:::
+
+:::

@@ -1,0 +1,10 @@
+
+## Modelo *Transformer*
+
+![](fig/transformer_full.png){fig-align="center" width=100% height=100%}
+
+## Lecturas y videos recomendados
+
+* [Jay Alammar: *The Illustrated BERT, ELMo, and co. (How NLP Cracked Transfer Learning)*](https://jalammar.github.io/illustrated-bert/)
+* [Jay Alammar: *The Illustrated Transformer*](https://jalammar.github.io/illustrated-transformer/)
+* [3Blue1Brown: *Attention in transformers, step-by-step*](https://www.youtube.com/watch?v=eMlx5fFNoYc&t=269s)

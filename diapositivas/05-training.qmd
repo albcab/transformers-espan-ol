@@ -1,0 +1,183 @@
+
+## BERT (arquitectura solo *Encoder*)
+
+::: incremental
+
+![](fig/bert.png){fig-align="center" width=100% height=100%}
+
+* Entrada = *token embeddings* con *encoding*
+* Salida = representación latente del *token*
+
+:::
+
+## Construcción de la secuencia de entrada
+
+::: incremental
+
+* Los datos humanos en bruto (eventos, acciones, señales, …)
+  → se convierten en **tokens discretos** (por ejemplo: DIAG_101, DIAG_229)
+
+* Se agregan **tokens especiales**:
+  - `[START]` para marcar el inicio
+  - `[PAD]` para rellenar la secuencia
+  - (opcionalmente) `[SEP]` para separar segmentos
+
+* Las secuencias se alinean a una **longitud fija**
+
+  - Más cortas → se rellenan con `[PAD]`
+  - Más largas → se acortan
+
+* Secuencia final = **token embeddings + positional encoding**
+  → entrada para el *Transformer Encoder*
+
+<div style="font-size: 72%;">
+|   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|
+| [START] | DIAG_100 | DIAG_102 | DIAG_198 | DIAG_229 | DIAG_330 | DIAG_415 | DIAG_233 | DIAG_178 | DIAG_221 |
+| DIAG_189 | DIAG_205 | DIAG_305 | DIAG_410 | DIAG_501 | DIAG_256 | DIAG_303 | DIAG_110 | DIAG_275 | DIAG_199 |
+| DIAG_145 | DIAG_166 | DIAG_207 | DIAG_188 | DIAG_299 | [PAD] | [PAD] | [PAD] | [PAD] | [PAD] |
+</div>
+
+:::
+
+## Entrenamiento enmascarado (*BERT Masked Training*)
+
+::: incremental
+
+|                  |          |     |          |          |          |     |          |
+| ---------------- | -------- | --- | -------- | -------- | -------- | --- | -------- |
+| **Vocabulario**  | DIAG_001 | ... | DIAG_100 | DIAG_101 | DIAG_102 | ... | DIAG_999 |
+| **Probabilidad** | 0.01%    | ... | 3%       | 20%      | 5%       | ... | 0.001%   |
+
+![](fig/bert_full.png){fig-align="center" width=100% height=100%}
+
+<div style="font-size: 65%; margin-left: 2em;">
+|   |   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [START] | DIAG_102 | DIAG_198 | DIAG_229 | [MASK] | DIAG_101 | DIAG_102 | DIAG_198 | ... | [PAD] |
+</div>
+
+:::
+
+## *Self-Attention*
+
+::: incremental
+
+![](fig/encoder_block.png){fig-align="center" width=75% height=75%}
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/self_attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+* Cada *token* puede **atender a todos los demás tokens** en la secuencia
+* El contexto fluye en todas direcciones
+* Permite aprender patrones **sin depender de la posición**
+* Útil para **aprendizaje de representaciones** y comprensión de secuencias completas
+
+:::
+:::
+
+:::
+
+## Arquitectura solo *Encoder*
+
+![](fig/bert.png){fig-align="center" width=70% height=70%}
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/self_attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+* Cada *token* puede **atender a todos los demás tokens** en la secuencia
+* El contexto fluye en todas direcciones
+* Permite aprender patrones **sin depender de la posición**
+* Útil para **aprendizaje de representaciones** y comprensión de secuencias completas
+
+:::
+:::
+
+## Arquitectura *Encoder–Decoder*
+
+::: incremental
+
+![](fig/transformer.png){fig-align="center" width=100% height=100%}
+
+* Genera nuevos *tokens* mediante un *Decoder*
+* Con *attention* sobre las representaciones latentes
+
+:::
+
+## Entrenamiento *Next-Token*
+
+::: incremental
+
+* Cada *token* predice el **siguiente** en la secuencia
+* El modelo solo ve **tokens previos (pasados)**
+
+<div style="font-size: 78%; margin-left: 2em;">
+|   |   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DIAG_102 | DIAG_198 | DIAG_229 | [MASK] | DIAG_101 | DIAG_102 | DIAG_198 | DIAG_101 | ... |   |
+</div>
+
+![](fig/decoder_train.png){fig-align="center" width=120% height=120%}
+
+<div style="font-size: 78%; margin-left: 2em;">
+|   |   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [START] | DIAG_102 | DIAG_198 | DIAG_229 | [MASK] | DIAG_101 | DIAG_102 | DIAG_198 | ... | [PAD] |
+</div>
+
+:::
+
+## *Causal Self-Attention*
+
+::: incremental
+
+![](fig/decoder_train.png){fig-align="center" width=100% height=100%}
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/causal_attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+* Cada *token* puede **atender solo a los tokens anteriores**
+* La información fluye **hacia adelante en el tiempo**, de izquierda → derecha
+* Asegura que las predicciones se basen **solo en el contexto conocido**
+* Crea una **dependencia direccional**, ideal para generación de secuencias
+
+:::
+:::
+
+:::
+
+## Arquitectura *Encoder–Decoder*
+
+![](fig/transformer.png){fig-align="center" width=75% height=75%}
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/self_attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+![](fig/causal_attention.png){fig-align="center" width=100% height=100%}
+
+:::
+:::

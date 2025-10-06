@@ -1,0 +1,28 @@
+---
+title: "Transformers para modelar secuencias humanas"
+author: "Alberto Cabezas González<br>15 de Octubre, 2025 // Bayes Plurinacional"
+subtitle: "[transformers-espan-ol](https://github.com/albcab/transformers-espan-ol)"
+format: 
+  revealjs: 
+    width: 1600
+    height: 1200  
+    # theme: slides.scss
+    highlight-style: a11y
+    transition: fade
+    slide-number: true
+execute:
+  echo: false #true
+  fig-responsive: true
+---
+
+{{< include 01-intro.qmd >}}
+
+{{< include 02-modelar-secuencias.qmd >}}
+
+{{< include 03-transformer-panorama.qmd >}}
+
+{{< include 04-transformer-detalle.qmd >}}
+
+{{< include 05-training.qmd >}}
+
+{{< include 06-transformer-resumen.qmd >}}

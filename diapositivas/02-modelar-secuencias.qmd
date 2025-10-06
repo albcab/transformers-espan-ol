@@ -1,0 +1,154 @@
+
+## Modelado de secuencias: *Hidden Markov Models*
+
+![](fig/triangulation_img.jpeg){.absolute top=50 left=0 width="70%"}
+
+. . .
+
+![](fig/triangulation.jpeg){.absolute top=150 right=0 width="70%"}
+
+
+## Modelado de secuencias: *Hidden Markov Models*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/hmm.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+$Z_t$: posición real no observada en el tiempo $t$
+<br>
+$X_t$: posición observada (ruidosa) en el tiempo $t$
+
+:::
+:::
+
+. . .
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/hmm_detail.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+$\Phi_{Z_{t-1},Z_t}$ describe la evolución de la posición real en el tiempo  
+<br> 
+$\Phi_{X_t,Z_t}$ describe el error entre la posición real y la observada
+
+:::
+:::
+
+. . .
+
+**Objetivo inferencial:** modelar el error en el proceso de observación
+
+
+## Modelado de secuencias: *Recurrent Neural Networks*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/rnn.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+Misma lógica del modelo,
+pero el objetivo ahora es **predictivo**
+![](fig/rnn_pred.png){fig-align="center" width=60% height=60%}
+
+:::
+:::
+
+. . .
+
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/rnn_detail.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+::: incremental
+* La *automatic differentiation* y *backpropagation* permiten arquitecturas complejas con muchos parámetros (*neural networks*)  
+
+* Modelar lo no observado se vuelve muy complejo, pero también muy potente
+
+:::
+:::
+
+:::
+
+
+## *Tokenization* y *Embeddings*
+
+Modelar lenguaje requiere transformar secuencias de palabras en secuencias numéricas
+
+. . .
+
+![](fig/tokens.png){fig-align="center" width=100% height=100%}
+
+. . .
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/onehottoken.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+::: incremental
+
+* *One-hot embedding* para cada palabra $w_i = [0,\dots,0,1,0,\dots,0]^T$  
+
+* Necesitamos vectores del tamaño del vocabulario → demasiado grandes
+
+:::
+:::
+
+:::
+
+
+## *Tokenization* y *Embeddings*
+
+Modelar lenguaje requiere transformar secuencias de palabras en secuencias numéricas
+
+![](fig/tokens.png){fig-align="center" width=100% height=100%}
+
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/embedding.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+::: incremental
+* Vector de *embedding* de tamaño $d$: $w_i \in \mathbb{R}^d$ 
+
+* El modelo aprende la mejor combinación de $d$ números para representar cada palabra 
+
+* Los *embeddings* se aprenden según la probabilidad de aparición de palabras en su contexto 
+
+* Palabras similares tienen vectores (*embeddings*) cercanos en el espacio
+
+:::
+:::
+
+:::

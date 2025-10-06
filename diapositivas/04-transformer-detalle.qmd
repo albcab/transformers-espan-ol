@@ -1,0 +1,157 @@
+
+## Más sobre *Embeddings*
+
+::: incremental
+
+![](fig/pos_embeddings.png){fig-align="center" width=100% height=100%}
+
+* En tareas tradicionales de lenguaje, los *embeddings* incluyen no solo el *token*
+
+* Información posicional que representa la ubicación del *token* dentro de la secuencia  
+
+* No existe una forma única de definir los *positional embeddings*; pueden incluir:
+    + Tendencias lineales  
+    + Tendencias exponenciales  
+    + Ciclos y estacionalidad usando $\sin$ y/o $\cos$
+
+:::
+
+## Más sobre *Embeddings*
+
+::: incremental
+
+![](fig/pos_embeddings.png){fig-align="center" width=100% height=100%}
+
+* Las secuencias de vida también tienen una dimensión de tiempo relativa y absoluta
+* Posición relativa: fechas de los eventos
+* Posición absoluta: edad en los eventos
+* Posición posicional: ubicación del evento dentro de la secuencia
+* `POSITIONAL_ENCODING = w_R * RELATIVE_ENCODING + w_A * ABSOLUTE_ENCODING + w_P * POSITIONAL_ENCODING`
+
+:::
+
+## Ejemplo completo de *Embedding*
+
+::: incremental
+
+| Diagnóstico | Año ($r$) | Edad ($a$) |
+| :---------: | :-------: | :--------: |
+|   DIAG_406  |  02/08/12 |     39     |
+|   DIAG_406  |  04/08/12 |     39     |
+|   DIAG_002  |  13/12/16 |     44     |
+
+* Sea la dimensión del *embedding* $d_E = 128$
+* Suponiendo 999 diagnósticos `DIAG_001, DIAG_002, ..., DIAG_999`
+* Matriz de *embedding* $W_E \in \mathbb{R}^{999 \times 128}$
+  $$W_E = \begin{bmatrix}
+  w_{001} & w_{002} & \cdots & w_{998} & w_{999}
+  \end{bmatrix}^T
+  $$
+* Los tiempos se representan usando *time2vec* para el *positional encoding*:
+  $$
+  t^{r}_i = \begin{bmatrix}
+  \omega_0 r_i + \phi_0 &
+  \cos(\omega_1 r_i + \phi_1) &
+  \cos(\omega_2 r_i + \phi_2) &
+  \cdots &
+  \cos(\omega_{127} r_i + \phi_{127})
+  \end{bmatrix}^T \\
+  t^{a}_i = \begin{bmatrix}
+  \omega_0 a_i + \phi_0 &
+  \sin(\omega_1 a_i + \phi_1) &
+  \sin(\omega_2 a_i + \phi_2) &
+  \cdots &
+  \sin(\omega_{127} a_i + \phi_{127})
+  \end{bmatrix}^T \\
+  t^{p}_i = \begin{bmatrix}
+  \omega_0 a_i + \phi_0 &
+  \sin(\omega_1 p_i + \phi_1) &
+  \cos(\omega_2 p_i + \phi_2) &
+  \cdots &
+  \sin(\omega_{127} p_i + \phi_{127})
+  \end{bmatrix}^T
+  $$
+  $$
+  x_1 = w_{406} + w_r t^{r}_1 + w_a t^{a}_1 + w_p t^{p}_1 \\
+  x_2 = w_{406} + w_r t^{r}_2 + w_a t^{a}_2 + w_p t^{p}_2 \\
+  x_3 = w_{002} + w_r t^{r}_3 + w_a t^{a}_3 + w_p t^{p}_3
+  $$
+
+:::
+
+## *Multi-headed Attention*
+
+::: incremental
+
+![](fig/multihead.png){fig-align="center" width=70% height=70%}
+
+* Cada capa de *self-attention* se repite $M=8$ veces en paralelo
+* La capa de salida combina todos los cambios en valor $\Delta X$
+* La combinación final se aplica al *input embedding*
+* Permite que el modelo enfoque la *attention* en diferentes características del contexto
+* Múltiples subespacios de representación de contexto
+
+:::
+
+## Conexiones residuales y *Layer normalization*
+
+::: incremental
+
+![](fig/residuals.png){fig-align="center" width=50% height=50%}
+
+* Las conexiones residuales mejoran la estabilidad numérica en el cálculo de gradientes
+* Mitigan el problema del *vanishing gradient*
+* La *normalization* centra y escala los *embeddings*
+* Gradientes más estables → convergencia más rápida
+* Ambas juntas permiten modelos más grandes y profundos
+
+:::
+
+## Múltiples capas $\rightarrow$ BERT
+
+::: incremental
+
+![](fig/bert.png){fig-align="center" width=100% height=100%}
+
+* Entrada = *token embeddings* con *encoding*
+* Salida = representación latente del *token*
+
+:::
+
+## Modelo *Transformer*
+
+::: incremental
+
+![](fig/transformer.png){fig-align="center" width=100% height=100%}
+
+* Genera nuevos *tokens* con un *Decoder*
+* Similar a un *Encoder* pero con *attention* sobre las representaciones latentes
+
+:::
+
+## Capa *Decoder*
+
+::: incremental
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/decoder.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+* Las entradas son secuenciales (se construye una secuencia paso a paso)
+* La *tokenization* es igual que en el *Encoder*
+* Capa de *self-attention* (enmascarada)
+* Capa de *cross-attention* (hacia la salida del *Encoder*)
+* *Layer normalizations*
+* Conexiones residuales
+* Capa *Linear + Softmax* para las probabilidades del siguiente *token*
+* Múltiples capas
+
+:::
+:::
+
+:::

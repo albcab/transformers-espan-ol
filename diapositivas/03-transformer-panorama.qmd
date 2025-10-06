@@ -1,0 +1,367 @@
+## *Attention is all you need*
+
+::: incremental
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/rnn.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+$a^t$ provee *contexto* (información de los estados previos) 
+<br> 
+<br>
+Pero termina limitando el rendimiento cuando las secuencias son largas 
+<br>
+La información de estados lejanos se pierde fácilmente
+
+:::
+:::
+
+<!-- . . . -->
+
+* La solución es introducir el concepto de ***attention***, donde el *contexto* se adapta a cada estado
+<!-- <br>
+<br>
+
+. . . -->
+
+* Cada valor de entrada $x^t$ realiza *queries* ($q$) hacia las características *key* ($k$) de otros estados en la secuencia
+<!-- <br>
+<br>
+
+. . . -->
+
+* El producto entre cada $q$ y $k$ indica la atención que el estado que consulta presta al estado clave
+<!-- <br>
+<br>
+
+. . . -->
+
+* Cada estado se transforma por el *value* ($v$) de todos los estados a los que presta atención
+
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+Vectores *embeddings*
+<br>
+<br>
+<br>
+Vectores *query*
+<br>
+$q_1 = x_1^T W_Q$
+<br>
+$q_2 = x_2^T W_Q$
+<br>
+<br>
+<br>
+Vectores *key*
+<br>
+$k_1 = x_1^T W_K$
+<br>
+$k_2 = x_2^T W_K$
+<br>
+<br>
+<br>
+Vectores *value*
+<br>
+$v_1 = x_1^T W_V$
+<br>
+$v_2 = x_2^T W_V$
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+Matriz *query*
+$$
+Q = \begin{bmatrix}
+   q_1 \\ q_2
+   \end{bmatrix}
+$$
+Matriz *key*
+$$
+K = \begin{bmatrix}
+   k_1 \\ k_2
+   \end{bmatrix}
+$$
+Matriz *value*
+$$
+V = \begin{bmatrix}
+   v_1 \\ v_2
+   \end{bmatrix}
+$$
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+Patrón de *attention*:
+<br>
+$$
+Q K^T = \begin{bmatrix}
+   q_1^Tk_1 & q_2^Tk_1 \\
+   q_1^Tk_2 & q_2^Tk_2 
+   \end{bmatrix}
+$$
+<br>
+Cada columna representa la atención que un estado presta a todos los estados de la secuencia
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+Patrón de *attention* causal (*forward-looking*):
+<br>
+$$
+Q K^T = \begin{bmatrix}
+   q_1^Tk_1 & q_2^Tk_1 \\
+    & q_2^Tk_2 
+   \end{bmatrix}
+$$
+<br>
+Cada columna representa la atención que un estado presta solo a los estados previos (ya observados)
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+Patrón de *attention* estandarizado (probabilístico):
+<br>
+$$
+\text{softmax}\left(Q K^T\right)
+$$
+<br>
+*Softmax* se aplica por columnas
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+Patrón de *attention* estandarizado (probabilístico):
+<br>
+$$
+\text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right)
+$$
+<br>
+Se divide por la raíz cuadrada de la dimensión del espacio *query + key* para mantener estabilidad numérica
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+*Self-attention*:
+<br>
+$$
+\text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
+$$
+<br>
+Finalmente, se aplica el *value* de cada elemento de la secuencia ponderado por la probabilidad de atención que le asigna el estado actual
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+*Self-attention*:
+<br>
+$$
+\Delta X = \text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
+$$
+<br>
+Esto nos da el cambio en el valor de cada entrada según la atención que recibe de su contexto en la secuencia
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+*Self-attention*:
+<br>
+$$
+\Delta X = \text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
+$$
+$$
+\Delta X = \begin{bmatrix}
+   \Delta x_1 \\ \Delta x_2
+   \end{bmatrix}
+$$
+
+:::
+:::
+
+## *Attention is all you need*
+
+::: columns
+::: {.column width="50%"}
+
+![](fig/attention.png){fig-align="center" width=100% height=100%}
+
+:::
+
+::: {.column width="50%"}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+*Self-attention*:
+<br>
+$$
+\Delta X = \text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
+$$
+$$
+z_1 = x_1 + \Delta x_1 
+$$
+$$
+z_2 = x_2 + \Delta x_2 
+$$
+<br>
+Los nuevos *embeddings* con atención provienen de **una** cabeza de *attention*
+
+:::
+:::
+
+## Panorama de un Bloque *Encoder*
+
+::: incremental
+
+![](fig/encoder_block.png){fig-align="center" width=100% height=100%}
+
+* Primero pasa por una capa de *Self-attention*, que codifica el *contexto*
+
+* Luego atraviesa una red *feedforward* con transformaciones no lineales, pero **sin dependencias**
+
+:::
