@@ -46,7 +46,7 @@
 
 |                  |          |     |          |          |          |     |          |
 | ---------------- | -------- | --- | -------- | -------- | -------- | --- | -------- |
-| **Vocabulario**  | DIAG_001 | ... | DIAG_100 | DIAG_101 | DIAG_102 | ... | DIAG_999 |
+| **Vocabulario**  | DIAG_001 | ... | DIAG_329 | DIAG_330 | DIAG_331 | ... | DIAG_999 |
 | **Probabilidad** | 0.01%    | ... | 3%       | 20%      | 5%       | ... | 0.001%   |
 
 ![](fig/bert_full.png){fig-align="center" width=100% height=100%}
@@ -54,7 +54,7 @@
 <div style="font-size: 65%; margin-left: 2em;">
 |   |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [START] | DIAG_102 | DIAG_198 | DIAG_229 | [MASK] | DIAG_101 | DIAG_102 | DIAG_198 | ... | [PAD] |
+| [START] | DIAG_102 | DIAG_198 | DIAG_229 | [MASK] | DIAG_415 | DIAG_233 | DIAG_178 | ... | [PAD] |
 </div>
 
 :::
@@ -126,7 +126,7 @@
 <div style="font-size: 78%; margin-left: 2em;">
 |   |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|
-| DIAG_102 | DIAG_198 | DIAG_229 | [MASK] | DIAG_101 | DIAG_102 | DIAG_198 | DIAG_101 | ... |   |
+| DIAG_102 | DIAG_198 | DIAG_229 | DIAG_330 | DIAG_415 | DIAG_233 | DIAG_178 | DIAG_221 | ... |   |
 </div>
 
 ![](fig/decoder_train.png){fig-align="center" width=120% height=120%}
@@ -134,7 +134,7 @@
 <div style="font-size: 78%; margin-left: 2em;">
 |   |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [START] | DIAG_102 | DIAG_198 | DIAG_229 | [MASK] | DIAG_101 | DIAG_102 | DIAG_198 | ... | [PAD] |
+| [START] | DIAG_102 | DIAG_198 | DIAG_229 | DIAG_330 | DIAG_415 | DIAG_233 | DIAG_178 | ... | [PAD] |
 </div>
 
 :::
