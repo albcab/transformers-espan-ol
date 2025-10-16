@@ -1,7 +1,7 @@
 ---
 title: "Transformers para modelar secuencias humanas"
-author: "Alberto Cabezas González<br>15 de Octubre, 2025 // Bayes Plurinacional"
-subtitle: "[transformers-espan-ol](https://github.com/albcab/transformers-espan-ol)"
+author: "Alberto Cabezas González<br>16 de Octubre, 2025 // Bayes Plurinacional"
+subtitle: "[transformers-taller](https://github.com/albcab/transformers-taller)"
 format: 
   revealjs: 
     width: 1600
